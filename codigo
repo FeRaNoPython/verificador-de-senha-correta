@@ -1,0 +1,34 @@
+string senha = "2002";
+int tentativas = 0;
+string? escrita = "";
+while (!(escrita == senha || tentativas == 5))
+{
+    Console.Write("Digite sua senha: ");
+    tentativas++;
+    escrita = Console.ReadLine();
+
+        
+
+    if (escrita != senha && tentativas < 5)
+    {
+
+        if (escrita == "")
+        {
+            tentativas--;
+            Console.WriteLine("A senha não pode ser vazia. Tentativa não contabilizada, tente novamente");
+        }
+        else
+        {
+            Console.WriteLine("Senha incorreta! Tente novamente");
+        }
+
+    }
+    else if (escrita != senha && tentativas == 5)
+    {
+        Console.WriteLine("Senha incorreta e limite de tentativas excedido! Tente novamente mais tarde");
+    }
+    else
+    {
+        Console.WriteLine("Acesso permitido");
+    }
+}
